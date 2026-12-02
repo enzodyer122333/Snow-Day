@@ -22,18 +22,20 @@ You build it yourself, which takes under a minute. You need a Mac with the Xcode
 **Option 1: download the ZIP (no git needed)**
 
 1. On this page, click the green **Code** button, then **Download ZIP**.
-2. Double-click the ZIP in your Downloads folder to unzip it. You'll get a folder called `snow-day-main`.
+2. Double-click the ZIP in your Downloads folder to unzip it. You'll get a folder called `Snow-Day-main`.
 3. Open **Terminal** (press Cmd+Space, type "Terminal", press Return) and paste:
 
 ```bash
-cd ~/Downloads/snow-day-main && bash build.sh install
+cd ~/Downloads/Snow-Day-main && bash build.sh install
 ```
+
+If you downloaded the ZIP more than once, the folder may be called something like `Snow-Day-main 2`. Delete the older copies and try again.
 
 **Option 2: with git**
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/snow-day.git
-cd snow-day
+git clone https://github.com/enzodyer122333/Snow-Day.git
+cd Snow-Day
 bash build.sh install
 ```
 
