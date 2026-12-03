@@ -21,7 +21,7 @@ Snow Day is a tiny menu bar app written in a single Swift file. No dependencies,
 2. Open it and drag **Snow Day** onto the **Applications** shortcut.
 3. Open **Snow Day** from Applications (or press Cmd+Space and type "Snow Day").
 
-**The first time you open it,** macOS will say it can't verify the app. That's because Snow Day isn't notarized by Apple, which costs $99 a year for developers. To open it anyway:
+**The first time you open it,** macOS will say it can't verify the app. That's because Snow Day isn't notarized by Apple, which costs developers $99 a year. To open it anyway:
 
 1. Open **System Settings → Privacy & Security**.
 2. Scroll down to the message about Snow Day and click **Open Anyway**.
@@ -48,29 +48,24 @@ If the motion is too much, try **Calm** or **Still**.
 
 You need a Mac with the Xcode Command Line Tools. If you're not sure you have them, open Terminal and run `xcode-select --install`.
 
-**Without git**
-
 1. On this page, click the green **Code** button, then **Download ZIP**.
-2. Double-click the ZIP in your Downloads folder to unzip it. You'll get a folder called `Snow-Day-main`.
-3. Open **Terminal** (Cmd+Space, type "Terminal", press Return) and paste:
+2. Double-click the ZIP in your Downloads folder to unzip it.
+3. Open **Terminal** (Cmd+Space, type "Terminal", press Return).
+4. Type `cd ` (the letters c and d, then a space) but **don't press Return yet**.
+5. Drag the unzipped folder from Finder into the Terminal window. That fills in its location. Now press Return.
+6. Paste this and press Return:
 
 ```bash
-cd ~/Downloads/Snow-Day-main && bash build.sh install
-```
-
-If you downloaded the ZIP more than once, the folder may be called something like `Snow-Day-main 2`. Delete the older copies and try again.
-
-**With git**
-
-```bash
-git clone https://github.com/enzodyer122333/Snow-Day.git
-cd Snow-Day
 bash build.sh install
 ```
 
-This builds `SnowDay.app`, copies it to `~/Applications` and opens it. The first build takes a few seconds with no output. To build without installing, run `bash build.sh` and the app will be in the `build/` folder.
+If it says it can't find `build.sh`, you're in the wrong folder. Open the unzipped folder in Finder, and if there's another folder inside it, drag that one into Terminal instead.
 
-**To make your own .dmg:** run `bash make-dmg.sh`. It builds the app and creates `SnowDay.dmg` in the same folder.
+This builds `SnowDay.app`, copies it to `~/Applications` and opens it. The first build takes a few seconds with no output. When snow starts falling and a ❄️ appears in your menu bar, it's running. You can then close Terminal.
+
+To build without installing, run `bash build.sh` and the app will be in the `build/` folder.
+
+**To make your own .dmg:** run `bash make-dmg.sh` the same way. It builds the app and creates `SnowDay.dmg` in the same folder.
 
 ## Permissions and privacy
 
@@ -88,7 +83,7 @@ A few numbers near the top of `SnowDay.swift` are easy to change:
 
 ## Notes
 
-Tested on a MacBook Neo running macOS 27.2.1. It uses only long-standing macOS features, so it should work on macOS 11 and later, but older versions haven't been tried. Expect rough edges, especially with unusual display setups. Bug reports are welcome.
+Tested on macOS 12.1 and macOS 27.2.1 (MacBook Neo). It uses only long-standing macOS features, so it should work on versions in between, but those haven't been tried. Expect rough edges, especially with unusual display setups. Bug reports are welcome.
 
 Not affiliated with any other desktop snow app.
 
