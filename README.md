@@ -15,15 +15,44 @@ Snow Day is a tiny menu bar app written in a single Swift file. No dependencies,
 - Hides itself while an app is full screen, and rests when your Mac sleeps or is locked
 - Multi-display support
 
-## Install
+## Download
 
-You build it yourself, which takes under a minute. You need a Mac with the Xcode Command Line Tools. If you're not sure you have them, open Terminal and run `xcode-select --install`.
+1. Go to the [Releases page](https://github.com/enzodyer122333/Snow-Day/releases) and download **SnowDay.dmg**.
+2. Open it and drag **Snow Day** onto the **Applications** shortcut.
+3. Open **Snow Day** from Applications (or press Cmd+Space and type "Snow Day").
 
-**Option 1: download the ZIP (no git needed)**
+**The first time you open it,** macOS will say it can't verify the app. That's because Snow Day isn't notarized by Apple, which costs $99 a year for developers. To open it anyway:
+
+1. Open **System Settings → Privacy & Security**.
+2. Scroll down to the message about Snow Day and click **Open Anyway**.
+3. Confirm, and it will start. You only need to do this once.
+
+You'll also see a ❄️ in your menu bar, and macOS will ask whether Snow Day can control **Finder**. Click **Allow** so snow can settle on your desktop icons. If you say no, everything else still works.
+
+The download is built for Apple Silicon Macs. Older Intel Macs aren't covered, but you can build from source below.
+
+## Running it
+
+- **Start:** open **Snow Day** from Applications (Cmd+Space, type "Snow Day").
+- **Quit:** click the ❄️ in the menu bar and choose **Quit**. To bring it back, open it again from Applications. If you only want a break, choose **Pause snow** instead, which keeps the ❄️ there.
+- **Start at login:** add Snow Day in System Settings → General → Login Items.
+- **Update:** download the newest SnowDay.dmg and drag it into Applications again, replacing the old one.
+
+## Using it
+
+Click the ❄️ in the menu bar to pick an intensity, send the snowplow, build a snowman, turn snowball fights or desktop-icon snow off, or pause everything.
+
+If the motion is too much, try **Calm** or **Still**.
+
+## Build from source
+
+You need a Mac with the Xcode Command Line Tools. If you're not sure you have them, open Terminal and run `xcode-select --install`.
+
+**Without git**
 
 1. On this page, click the green **Code** button, then **Download ZIP**.
 2. Double-click the ZIP in your Downloads folder to unzip it. You'll get a folder called `Snow-Day-main`.
-3. Open **Terminal** (press Cmd+Space, type "Terminal", press Return) and paste:
+3. Open **Terminal** (Cmd+Space, type "Terminal", press Return) and paste:
 
 ```bash
 cd ~/Downloads/Snow-Day-main && bash build.sh install
@@ -31,7 +60,7 @@ cd ~/Downloads/Snow-Day-main && bash build.sh install
 
 If you downloaded the ZIP more than once, the folder may be called something like `Snow-Day-main 2`. Delete the older copies and try again.
 
-**Option 2: with git**
+**With git**
 
 ```bash
 git clone https://github.com/enzodyer122333/Snow-Day.git
@@ -39,28 +68,15 @@ cd Snow-Day
 bash build.sh install
 ```
 
-Either way, this builds `SnowDay.app`, copies it to `~/Applications` and opens it. The first build takes a few seconds with no output. When snow starts falling and a ❄️ appears in your menu bar, it's running. You can then close Terminal.
+This builds `SnowDay.app`, copies it to `~/Applications` and opens it. The first build takes a few seconds with no output. To build without installing, run `bash build.sh` and the app will be in the `build/` folder.
 
-To build without installing, run `bash build.sh` and the app will be in the `build/` folder.
+**To make your own .dmg:** run `bash make-dmg.sh`. It builds the app and creates `SnowDay.dmg` in the same folder.
 
-The app isn't notarized by Apple, so if you copy a built copy to another Mac you'll need to right-click it and choose **Open** the first time.
+## Permissions and privacy
 
-## Running it
+Snow Day asks to control **Finder** for one reason: to read where your desktop icons are, so snow can settle on them. You can change this later in System Settings → Privacy & Security → Automation.
 
-- **Start:** open **Snow Day** from `~/Applications` (Spotlight finds it too: Cmd+Space, type "Snow Day").
-- **Quit:** click the ❄️ in the menu bar and choose **Quit**.
-- **Start at login:** add Snow Day in System Settings → General → Login Items.
-- **Update:** download the new version and run `bash build.sh install` again. It replaces the old one.
-
-## Permissions
-
-The first time it runs, macOS asks whether Snow Day can control **Finder**. It uses this only to read where your desktop icons are, so snow can settle on them. If you say no, everything else still works. You can change this later in System Settings → Privacy & Security → Automation.
-
-Snow Day never connects to the internet and doesn't collect anything.
-
-## Using it
-
-Click the ❄️ in the menu bar to pick an intensity, send the snowplow, build a snowman, turn snowball fights or desktop-icon snow off, or pause everything.
+It never connects to the internet and doesn't collect anything.
 
 ## Tuning
 
@@ -72,7 +88,7 @@ A few numbers near the top of `SnowDay.swift` are easy to change:
 
 ## Notes
 
-Tested on a MacBook Neo running macOS 27.2.1. It hasn't been tried on other Macs or versions, so expect rough edges, especially with unusual display setups.
+Tested on a MacBook Neo running macOS 27.2.1. It uses only long-standing macOS features, so it should work on macOS 11 and later, but older versions haven't been tried. Expect rough edges, especially with unusual display setups. Bug reports are welcome.
 
 Not affiliated with any other desktop snow app.
 
